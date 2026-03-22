@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Business Communitea • Lubumbashi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --pink: #e11d48;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #e11d48;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .event-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .event-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(225 29 72 / 0.25);
+        }
+
+        .gallery-img {
+            transition: all 0.5s ease;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #e11d48, #f472b6);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+        .modal {
+            animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        @keyframes modalPop {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .pink-glow {
+            box-shadow: 0 0 25px -5px #e11d48;
+        }
+    </style>
+</head>
+<body class="tail-container bg-white text-gray-900 smooth-scroll overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 md:gap-3">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-pink-500 via-rose-500 to-purple-500 rounded-xl md:rounded-2xl flex items-center justify-center shadow-xl">
+                        <span class="text-white text-2xl md:text-3xl leading-none mt-0.5">🌸</span>
+                    </div>
+                    <div>
+                        <span class="heading-font text-xl md:text-3xl font-bold tracking-tighter text-black">Business</span>
+                        <span class="heading-font text-xl md:text-3xl font-bold tracking-tighter text-rose-500">Communitea</span>
+                    </div>
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#accueil" class="nav-link text-gray-700 hover:text-rose-500">Accueil</a>
+                    <a href="#apropos" class="nav-link text-gray-700 hover:text-rose-500">À propos</a>
+                    <a href="#evenements" class="nav-link text-gray-700 hover:text-rose-500">Événements</a>
+                    <a href="#podcasts" class="nav-link text-gray-700 hover:text-rose-500">Podcasts</a>
+                    <a href="#galerie" class="nav-link text-gray-700 hover:text-rose-500">Galerie</a>
+                    <a href="#temoignages" class="nav-link text-gray-700 hover:text-rose-500">Témoignages</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-rose-500">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="openJoinModal()" 
+                            class="px-4 md:px-8 py-2 md:py-3.5 bg-rose-500 hover:bg-rose-600 transition-all text-white font-semibold rounded-2xl md:rounded-3xl text-xs md:text-sm flex items-center gap-2 shadow-lg shadow-rose-500/30">
+                        <i class="fa-solid fa-heart"></i>
+                        <span class="hidden sm:inline">REJOINDRE</span>
+                        <span class="sm:hidden">Rejoindre</span>
+                    </button>
+                    
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
+                            class="md:hidden w-10 h-10 flex items-center justify-center text-xl text-gray-700">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 sm:px-6 py-6">
+            <div class="flex flex-col gap-5 text-base font-medium">
+                <a href="#accueil" class="nav-link">Accueil</a>
+                <a href="#apropos" class="nav-link">À propos</a>
+                <a href="#evenements" class="nav-link">Événements</a>
+                <a href="#podcasts" class="nav-link">Podcasts</a>
+                <a href="#galerie" class="nav-link">Galerie</a>
+                <a href="#temoignages" class="nav-link">Témoignages</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="accueil" class="hero-bg min-h-screen flex items-center relative text-white">
+        <div class="max-w-5xl mx-auto px-5 text-center">
+            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2 rounded-3xl mb-6">
+                <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                <span class="text-xs font-medium tracking-widest">LUBUMBASHI • RDC</span>
+            </div>
+            
+            <h1 class="heading-font text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight md:leading-none tracking-tighter mb-5">
+                NOUS CONNECTONS,<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-rose-300">NOUS EMPOWERONS,</span><br>
+                NOUS SOUTENONS
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-base md:text-xl text-white/90 font-light mb-8 px-2">
+                Une communauté féminine à Lubumbashi dédiée au leadership et à l’autonomisation économique et sociale des femmes entrepreneures.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="document.getElementById('evenements').scrollIntoView({ behavior: 'smooth' })" 
+                        class="group px-6 py-3 sm:px-10 sm:py-5 bg-white text-rose-500 font-semibold rounded-3xl flex items-center justify-center gap-3 text-sm sm:text-lg hover:shadow-2xl hover:-translate-y-1 transition-all">
+                    DÉCOUVRIR NOS ÉVÉNEMENTS
+                    <i class="fa-solid fa-arrow-right group-active:rotate-45 transition"></i>
+                </button>
+                
+                <button onclick="openJoinModal()" 
+                        class="px-6 py-3 sm:px-10 sm:py-5 border-2 border-white hover:bg-white hover:text-rose-500 transition-all font-semibold rounded-3xl text-sm sm:text-lg">
+                    REJOINDRE LA COMMUNAUTÉ
+                </button>
+            </div>
+            
+            <div class="absolute bottom-8 left-1/2 flex flex-col items-center">
+                <div class="text-white/60 text-[10px] tracking-widest mb-2">SCROLL</div>
+                <div class="w-px h-10 bg-gradient-to-b from-transparent via-white/30 to-transparent"></div>
+            </div>
+        </div>
+
+        <!-- Floating badges (hidden on mobile) -->
+        <div class="hidden lg:flex absolute bottom-12 right-12 bg-white/10 backdrop-blur-md px-6 py-4 rounded-3xl items-center gap-4 text-sm">
+            <div class="flex -space-x-4">
+                <img src="https://picsum.photos/id/64/80/80" class="w-8 h-8 rounded-2xl border-2 border-white object-cover">
+                <img src="https://picsum.photos/id/201/80/80" class="w-8 h-8 rounded-2xl border-2 border-white object-cover">
+                <img src="https://picsum.photos/id/201/80/80" class="w-8 h-8 rounded-2xl border-2 border-white object-cover">
+            </div>
+            <div>
+                <div class="font-semibold">+1 610 membres</div>
+                <div class="text-white/70 text-xs">déjà connectées</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- À PROPOS -->
+    <section id="apropos" class="py-12 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-5 md:px-6">
+            <div class="grid md:grid-cols-12 gap-12 md:gap-16 items-center">
+                <!-- Left text -->
+                <div class="md:col-span-7">
+                    <div class="inline-flex items-center gap-2 bg-rose-100 text-rose-600 px-4 py-2 rounded-3xl text-sm font-medium mb-5">
+                        <i class="fa-solid fa-sparkles"></i>
+                        DEPUIS 2023
+                    </div>
+                    
+                    <h2 class="heading-font text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
+                        Business Communitea,<br>le réseau qui élève les femmes de Lubumbashi
+                    </h2>
+                    
+                    <div class="max-w-2xl space-y-5 text-base md:text-lg text-gray-600">
+                        <p>
+                            Fondée à Lubumbashi en République Démocratique du Congo, Business Communitea est une communauté exclusive dédiée au leadership féminin et à l’autonomisation socio-économique des femmes.
+                        </p>
+                        <p>
+                            Nous organisons des brunchs d’affaires, des podcasts inspirants, des ateliers de networking et des événements exclusifs pour créer des connexions authentiques et durables.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-10 flex flex-wrap gap-8">
+                        <div>
+                            <div class="text-3xl md:text-5xl font-bold text-rose-500">39</div>
+                            <div class="text-xs tracking-widest text-gray-500">ÉVÉNEMENTS</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-5xl font-bold text-rose-500">1 610</div>
+                            <div class="text-xs tracking-widest text-gray-500">MEMBRES</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-5xl font-bold text-rose-500">37</div>
+                            <div class="text-xs tracking-widest text-gray-500">PODCASTS</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right visual -->
+                <div class="md:col-span-5">
+                    <div class="relative">
+                        <img src="https://picsum.photos/id/1016/800/900" 
+                             class="rounded-3xl shadow-2xl w-full aspect-square object-cover">
+                        
+                        <!-- Overlay badge -->
+                        <div class="absolute -bottom-5 -left-4 md:-bottom-6 md:-left-6 bg-white rounded-3xl shadow-xl p-5 md:p-8 max-w-[220px] md:max-w-[260px]">
+                            <div class="flex items-center gap-3 md:gap-4">
+                                <div class="w-10 h-10 md:w-14 md:h-14 bg-gradient-to-br from-rose-400 to-pink-400 rounded-2xl flex items-center justify-center text-white text-2xl md:text-4xl">🌹</div>
+                                <div>
+                                    <div class="font-semibold text-base md:text-xl">Slogan officiel</div>
+                                    <div class="text-rose-500 italic text-lg md:text-2xl heading-font">"We connect, empower & support"</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION / VISION -->
+    <div class="bg-gray-50 py-12 md:py-20">
+        <div class="max-w-6xl mx-auto px-5 md:px-6 grid md:grid-cols-3 gap-6 md:gap-10">
+            <div class="bg-white p-6 md:p-10 rounded-3xl pink-glow">
+                <i class="fa-solid fa-heart text-4xl md:text-5xl text-rose-400 mb-5"></i>
+                <h3 class="text-2xl md:text-3xl font-semibold mb-3">Notre Mission</h3>
+                <p class="text-gray-600 text-sm md:text-base">Créer un espace sécurisé et puissant où chaque femme peut développer son leadership, son réseau et son impact économique.</p>
+            </div>
+            <div class="bg-white p-6 md:p-10 rounded-3xl pink-glow">
+                <i class="fa-solid fa-eye text-4xl md:text-5xl text-rose-400 mb-5"></i>
+                <h3 class="text-2xl md:text-3xl font-semibold mb-3">Notre Vision</h3>
+                <p class="text-gray-600 text-sm md:text-base">Devenir le mouvement féminin le plus influent de la région du Haut-Katanga et inspirer la prochaine génération d’entrepreneures congolaises.</p>
+            </div>
+            <div class="bg-white p-6 md:p-10 rounded-3xl pink-glow">
+                <i class="fa-solid fa-diamond text-4xl md:text-5xl text-rose-400 mb-5"></i>
+                <h3 class="text-2xl md:text-3xl font-semibold mb-3">Nos Valeurs</h3>
+                <ul class="space-y-2 md:space-y-4 text-gray-600 text-sm md:text-base">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Sororité authentique</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Excellence professionnelle</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Impact durable</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Inclusion et diversité</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÉVÉNEMENTS -->
+    <section id="evenements" class="py-12 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-5 md:px-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 md:mb-12 gap-4">
+                <div>
+                    <span class="uppercase text-rose-500 text-xs md:text-sm font-medium tracking-widest">Prochains événements</span>
+                    <h2 class="heading-font text-3xl md:text-5xl font-bold">Nos moments phares</h2>
+                </div>
+                <a href="#" onclick="alert('Calendrier complet bientôt disponible !')" 
+                   class="text-rose-500 flex items-center gap-2 text-xs md:text-sm font-medium hover:underline">
+                    VOIR TOUT LE CALENDRIER <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Event 1 -->
+                <div onclick="openEventModal(1)" class="event-card bg-white border border-gray-100 rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="h-56 md:h-64 bg-[url('https://picsum.photos/id/201/800/600')] bg-cover relative">
+                        <div class="absolute top-4 left-4 bg-white px-4 py-1.5 rounded-2xl text-xs font-medium flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-calendar"></i>
+                            25 OCT 2026
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="uppercase text-xs tracking-widest text-pink-500 font-medium mb-2">BC BRUNCH • ÉDITION SPÉCIALE</div>
+                        <h3 class="text-xl md:text-2xl font-semibold mb-3">Brunch Leadership Féminin</h3>
+                        <p class="text-gray-600 text-sm mb-5 line-clamp-3">Un moment unique pour échanger, inspirer et créer des partenariats durables autour d’un brunch raffiné.</p>
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <span class="text-xs font-medium text-gray-500">Lubumbashi • Hôtel Karavia</span>
+                            <button onclick="event.stopImmediatePropagation(); registerEvent(1)" 
+                                    class="px-5 py-2.5 bg-rose-500 text-white text-xs font-semibold rounded-2xl hover:bg-black transition-colors">
+                                S’INSCRIRE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div onclick="openEventModal(2)" class="event-card bg-white border border-gray-100 rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="h-56 md:h-64 bg-[url('https://picsum.photos/id/29/800/600')] bg-cover relative">
+                        <div class="absolute top-4 left-4 bg-white px-4 py-1.5 rounded-2xl text-xs font-medium flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-calendar"></i>
+                            15 NOV 2026
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="uppercase text-xs tracking-widest text-pink-500 font-medium mb-2">OCTOBRE ROSE</div>
+                        <h3 class="text-xl md:text-2xl font-semibold mb-3">Conférence Octobre Rose</h3>
+                        <p class="text-gray-600 text-sm mb-5 line-clamp-3">Sensibilisation santé + networking pour les entrepreneures.</p>
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <span class="text-xs font-medium text-gray-500">Lubumbashi • Centre Culturel Français</span>
+                            <button onclick="event.stopImmediatePropagation(); registerEvent(2)" 
+                                    class="px-5 py-2.5 bg-rose-500 text-white text-xs font-semibold rounded-2xl hover:bg-black transition-colors">
+                                S’INSCRIRE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div onclick="openEventModal(3)" class="event-card bg-white border border-gray-100 rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="h-56 md:h-64 bg-[url('https://picsum.photos/id/160/800/600')] bg-cover relative">
+                        <div class="absolute top-4 left-4 bg-white px-4 py-1.5 rounded-2xl text-xs font-medium flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-calendar"></i>
+                            05 DÉC 2026
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="uppercase text-xs tracking-widest text-pink-500 font-medium mb-2">PODCAST LIVE</div>
+                        <h3 class="text-xl md:text-2xl font-semibold mb-3">Backstage avec les leaders</h3>
+                        <p class="text-gray-600 text-sm mb-5 line-clamp-3">Enregistrement en direct + séance de networking.</p>
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <span class="text-xs font-medium text-gray-500">Lubumbashi • Studio BC</span>
+                            <button onclick="event.stopImmediatePropagation(); registerEvent(3)" 
+                                    class="px-5 py-2.5 bg-rose-500 text-white text-xs font-semibold rounded-2xl hover:bg-black transition-colors">
+                                S’INSCRIRE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PODCASTS -->
+    <section id="podcasts" class="py-12 md:py-24 bg-black text-white">
+        <div class="max-w-7xl mx-auto px-5 md:px-6">
+            <div class="flex flex-col md:flex-row items-end gap-8 md:gap-12">
+                <div class="md:w-5/12">
+                    <span class="text-rose-400 text-xs md:text-sm font-medium">ÉCOUTEZ • INSPIREZ • AGISSEZ</span>
+                    <h2 class="heading-font text-4xl md:text-6xl font-bold mt-3">Nos Podcasts</h2>
+                    <p class="mt-4 text-gray-400 max-w-xs text-sm md:text-base">Des conversations authentiques avec des femmes qui transforment Lubumbashi et la RDC.</p>
+                    <button onclick="alert('Le lecteur audio complet est disponible sur Spotify et Apple Podcasts !')" 
+                            class="mt-6 md:mt-10 border border-white/30 hover:border-white px-6 py-3 md:px-8 md:py-4 rounded-3xl flex items-center gap-3 text-xs md:text-sm">
+                        <i class="fa-solid fa-play"></i>
+                        ÉCOUTER MAINTENANT
+                    </button>
+                </div>
+                
+                <div class="md:w-7/12 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Podcast cards (responsive: row on mobile? better as col) -->
+                    <div class="bg-zinc-900 rounded-3xl p-5 md:p-8 flex flex-col sm:flex-row gap-5 items-start sm:items-center group hover:bg-zinc-800 transition-all">
+                        <div class="w-20 h-20 md:w-28 md:h-28 bg-[url('https://picsum.photos/id/201/300/300')] bg-cover rounded-2xl flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <div class="text-xs text-rose-400 font-medium">ÉPISODE 37</div>
+                            <h4 class="font-semibold text-xl md:text-2xl mb-1">Leadership sans peur</h4>
+                            <p class="text-gray-400 text-xs md:text-sm">Avec Marie-Claire Kabongo • 42 min</p>
+                            <button onclick="alert('Lecture lancée ! (simulation)')" 
+                                    class="mt-4 text-xs bg-white text-black px-5 py-2 md:px-6 md:py-3 rounded-2xl font-medium group-hover:scale-105 transition">
+                                LIRE MAINTENANT
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-zinc-900 rounded-3xl p-5 md:p-8 flex flex-col sm:flex-row gap-5 items-start sm:items-center group hover:bg-zinc-800 transition-all">
+                        <div class="w-20 h-20 md:w-28 md:h-28 bg-[url('https://picsum.photos/id/160/300/300')] bg-cover rounded-2xl flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <div class="text-xs text-rose-400 font-medium">ÉPISODE 36</div>
+                            <h4 class="font-semibold text-xl md:text-2xl mb-1">Business & maternité</h4>
+                            <p class="text-gray-400 text-xs md:text-sm">Avec Amina Tshibangu • 38 min</p>
+                            <button onclick="alert('Lecture lancée ! (simulation)')" 
+                                    class="mt-4 text-xs bg-white text-black px-5 py-2 md:px-6 md:py-3 rounded-2xl font-medium group-hover:scale-105 transition">
+                                LIRE MAINTENANT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section id="galerie" class="py-12 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-5 md:px-6">
+            <div class="text-center mb-10 md:mb-16">
+                <span class="px-4 py-1.5 bg-pink-100 text-pink-600 rounded-3xl text-xs md:text-sm">MOMENTS INOUBLIABLES</span>
+                <h2 class="heading-font text-3xl md:text-5xl font-bold mt-3">Galerie de la communauté</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                <img src="https://picsum.photos/id/201/600/800" class="gallery-img rounded-2xl md:rounded-3xl aspect-[4/5] object-cover">
+                <img src="https://picsum.photos/id/29/600/800" class="gallery-img rounded-2xl md:rounded-3xl aspect-square object-cover mt-6 md:mt-12">
+                <img src="https://picsum.photos/id/160/600/800" class="gallery-img rounded-2xl md:rounded-3xl aspect-[4/5] object-cover">
+                <img src="https://picsum.photos/id/1015/600/800" class="gallery-img rounded-2xl md:rounded-3xl aspect-square object-cover mt-6 md:mt-12">
+                <img src="https://picsum.photos/id/64/600/800" class="gallery-img rounded-2xl md:rounded-3xl aspect-square object-cover">
+                <img src="https://picsum.photos/id/201/600/800" class="gallery-img rounded-2xl md:rounded-3xl aspect-[4/5] object-cover -mt-4 md:-mt-8">
+            </div>
+        </div>
+    </section>
+
+    <!-- TÉMOIGNAGES -->
+    <section id="temoignages" class="py-12 md:py-24 bg-gradient-to-b from-rose-50 to-white">
+        <div class="max-w-6xl mx-auto px-5 md:px-6">
+            <div class="text-center mb-10 md:mb-16">
+                <h2 class="heading-font text-3xl md:text-5xl font-bold">Elles en parlent</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <div class="bg-white p-6 md:p-8 rounded-3xl shadow">
+                    <div class="flex gap-1 text-amber-400 mb-5">★★★★☆</div>
+                    <p class="italic text-gray-700 text-sm md:text-base">"Business Communitea m’a permis de rencontrer mes premières clientes et de lancer officiellement mon entreprise de mode. Merci pour cette sororité !"</p>
+                    <div class="mt-6 flex items-center gap-4">
+                        <img src="https://picsum.photos/id/64/80/80" class="w-10 h-10 rounded-2xl object-cover">
+                        <div>
+                            <div class="font-medium text-sm md:text-base">Sophie Mwamba</div>
+                            <div class="text-xs text-gray-500">Fondatrice – Maison de Couture S&M</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 md:p-8 rounded-3xl shadow">
+                    <div class="flex gap-1 text-amber-400 mb-5">★★★★★</div>
+                    <p class="italic text-gray-700 text-sm md:text-base">"Le podcast m’a donné le courage de négocier mon premier gros contrat. L’énergie et le soutien des sœurs sont indescriptibles."</p>
+                    <div class="mt-6 flex items-center gap-4">
+                        <img src="https://picsum.photos/id/201/80/80" class="w-10 h-10 rounded-2xl object-cover">
+                        <div>
+                            <div class="font-medium text-sm md:text-base">Aïcha Kabongo</div>
+                            <div class="text-xs text-gray-500">Directrice – Agence de Communication</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 md:p-8 rounded-3xl shadow">
+                    <div class="flex gap-1 text-amber-400 mb-5">★★★★☆</div>
+                    <p class="italic text-gray-700 text-sm md:text-base">"Grâce au BC Brunch, j’ai trouvé ma mentor et ma meilleure amie business. Cette communauté change vraiment des vies."</p>
+                    <div class="mt-6 flex items-center gap-4">
+                        <img src="https://picsum.photos/id/160/80/80" class="w-10 h-10 rounded-2xl object-cover">
+                        <div>
+                            <div class="font-medium text-sm md:text-base">Fatima Tshilombo</div>
+                            <div class="text-xs text-gray-500">Entrepreneure en agroalimentaire</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <div class="bg-black py-10 md:py-16">
+        <div class="max-w-xl mx-auto px-5 text-center text-white">
+            <h3 class="text-2xl md:text-3xl font-medium mb-2">Restez inspirée</h3>
+            <p class="text-gray-400 text-sm md:text-base mb-6">Recevez chaque mois les dates des événements, les nouveaux épisodes de podcast et les opportunités exclusives.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                <input id="newsletter-email" type="email" placeholder="Votre adresse e-mail" 
+                       class="flex-1 bg-zinc-900 border border-white/20 focus:border-rose-500 rounded-3xl px-6 py-3 md:px-8 md:py-5 text-white placeholder:text-white/40 outline-none text-sm">
+                <button onclick="subscribeNewsletter()" 
+                        class="px-8 py-3 md:px-12 bg-rose-500 hover:bg-rose-600 transition-colors font-semibold rounded-3xl text-sm">
+                    S’ABONNER
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-12 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-5 md:px-6 grid md:grid-cols-2 gap-12 md:gap-20">
+            <div>
+                <h2 class="heading-font text-3xl md:text-5xl font-bold mb-6 md:mb-10">Restons en contact</h2>
+                
+                <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <input type="text" id="nom" placeholder="Votre nom" required
+                               class="bg-gray-50 border border-gray-200 focus:border-rose-500 rounded-3xl px-6 py-4 md:px-8 md:py-6 outline-none text-sm md:text-base">
+                        <input type="email" id="email" placeholder="Votre e-mail" required
+                               class="bg-gray-50 border border-gray-200 focus:border-rose-500 rounded-3xl px-6 py-4 md:px-8 md:py-6 outline-none text-sm md:text-base">
+                    </div>
+                    <textarea id="message" rows="5" placeholder="Votre message ou demande d’inscription..." required
+                              class="bg-gray-50 border border-gray-200 focus:border-rose-500 rounded-3xl px-6 py-4 md:px-8 md:py-6 outline-none w-full text-sm md:text-base"></textarea>
+                    
+                    <button type="submit"
+                            class="w-full bg-black text-white py-4 md:py-7 rounded-3xl font-semibold text-base md:text-lg hover:bg-rose-500 transition-all">
+                        ENVOYER LE MESSAGE
+                    </button>
+                </form>
+            </div>
+            
+            <div class="space-y-8 md:space-y-12">
+                <div>
+                    <div class="uppercase text-xs text-gray-500 mb-2">LUBUMBASHI • RDC</div>
+                    <div class="text-2xl md:text-4xl font-medium">Avenue du 30 Juin, Quartier Golf</div>
+                    <div class="text-gray-500 text-sm md:text-base mt-1">Près du Palais de Justice</div>
+                </div>
+                
+                <div class="flex flex-wrap gap-6 md:gap-8">
+                    <a href="https://instagram.com/businesscommunitea" target="_blank" 
+                       class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-white text-xl md:text-2xl group-hover:rotate-12 transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <div class="font-medium text-sm md:text-base">@businesscommunitea</div>
+                            <div class="text-xs text-gray-500">Instagram</div>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-black flex items-center justify-center text-white text-xl md:text-2xl group-hover:rotate-12 transition">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </div>
+                        <div>
+                            <div class="font-medium text-sm md:text-base">Business Communitea</div>
+                            <div class="text-xs text-gray-500">LinkedIn</div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="pt-6 border-t">
+                    <div class="text-xs text-gray-500">Nous sommes aussi sur :</div>
+                    <div class="flex gap-5 mt-3 text-2xl">
+                        <i class="fa-brands fa-tiktok text-gray-400 hover:text-black cursor-pointer"></i>
+                        <i class="fa-brands fa-facebook text-gray-400 hover:text-black cursor-pointer"></i>
+                        <i class="fa-brands fa-youtube text-gray-400 hover:text-black cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white/70 py-10 md:py-16">
+        <div class="max-w-7xl mx-auto px-5 text-center">
+            <div class="flex justify-center items-center gap-2 mb-6">
+                <div class="w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl flex items-center justify-center text-2xl">🌸</div>
+                <span class="heading-font text-2xl md:text-4xl text-white">Business Communitea</span>
+            </div>
+            
+            <div class="text-[10px] md:text-xs uppercase tracking-widest mb-6">
+                We connect, empower & support • Lubumbashi, RDC • 2026
+            </div>
+            
+            <div class="text-[8px] md:text-[10px] opacity-50">
+                Site créé avec ❤️ pour les femmes leaders de Lubumbashi
+            </div>
+        </div>
+    </footer>
+
+    <!-- JOIN MODAL -->
+    <div id="join-modal" onclick="if(event.target.id==='join-modal') closeJoinModal()" 
+         class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-white rounded-3xl max-w-lg w-full mx-4 p-6 md:p-10 relative">
+            <button onclick="closeJoinModal()" 
+                    class="absolute top-4 right-4 text-gray-400 hover:text-black text-2xl">×</button>
+            
+            <h3 class="text-2xl md:text-4xl font-medium text-center mb-6">Rejoignez la famille</h3>
+            
+            <form id="join-form" onsubmit="handleJoinSubmit(event)" class="space-y-5">
+                <input type="text" id="join-name" placeholder="Nom complet" required
+                       class="w-full border border-gray-200 focus:border-rose-400 rounded-3xl px-6 py-4 text-sm md:text-base">
+                
+                <input type="email" id="join-email" placeholder="E-mail professionnel" required
+                       class="w-full border border-gray-200 focus:border-rose-400 rounded-3xl px-6 py-4 text-sm md:text-base">
+                
+                <select id="join-motif" class="w-full border border-gray-200 focus:border-rose-400 rounded-3xl px-6 py-4 text-sm md:text-base">
+                    <option value="">Pourquoi souhaitez-vous rejoindre ?</option>
+                    <option value="entrepreneure">Je suis entrepreneure</option>
+                    <option value="etudiante">Je suis étudiante / future entrepreneure</option>
+                    <option value="mentor">Je souhaite devenir mentor</option>
+                    <option value="autre">Autre</option>
+                </select>
+                
+                <button type="submit" 
+                        class="w-full py-4 md:py-7 bg-gradient-to-r from-rose-500 to-pink-600 text-white font-semibold text-base md:text-lg rounded-3xl">
+                    DEVENIR MEMBRE
+                </button>
+            </form>
+            
+            <div class="text-center text-xs text-gray-400 mt-6">
+                Votre inscription sera validée par notre équipe en 48h
+            </div>
+        </div>
+    </div>
+
+    <!-- EVENT MODAL -->
+    <div id="event-modal" onclick="if(event.target.id==='event-modal') closeEventModal()" 
+         class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-white rounded-3xl max-w-xl w-full mx-4 p-6 md:p-10">
+            <div id="modal-content">
+                <!-- JS rempli dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openJoinModal() {
+            document.getElementById('join-modal').classList.remove('hidden')
+            document.getElementById('join-modal').classList.add('flex')
+        }
+        
+        function closeJoinModal() {
+            const modal = document.getElementById('join-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+        
+        function handleJoinSubmit(e) {
+            e.preventDefault()
+            const name = document.getElementById('join-name').value
+            alert(`Merci ${name} ! 🎉\n\nVotre demande d’adhésion a été envoyée à l’équipe Business Communitea.\nNous vous contacterons très vite !`)
+            closeJoinModal()
+            document.getElementById('join-form').reset()
+        }
+        
+        let currentEvent = 0
+        
+        function openEventModal(id) {
+            currentEvent = id
+            const modal = document.getElementById('event-modal')
+            const content = document.getElementById('modal-content')
+            
+            let html = ''
+            
+            if (id === 1) {
+                html = `
+                    <div class="flex justify-between items-start mb-5">
+                        <div>
+                            <div class="uppercase text-xs text-rose-500 font-medium">25 OCTOBRE 2026 • 09H00</div>
+                            <h3 class="text-2xl md:text-4xl font-semibold">BC Brunch – Leadership Féminin</h3>
+                        </div>
+                        <button onclick="closeEventModal()" class="text-3xl text-gray-300 hover:text-black">×</button>
+                    </div>
+                    <img src="https://picsum.photos/id/201/1200/700" class="rounded-3xl w-full mb-6">
+                    <div class="text-gray-600 text-sm md:text-base">
+                        <p>Un brunch d’exception pour célébrer le leadership féminin à Lubumbashi. Networking, témoignages inspirants et ateliers interactifs.</p>
+                        <ul class="list-disc pl-5 mt-5 space-y-2">
+                            <li>Lieu : Hôtel Karavia – Salon VIP</li>
+                            <li>Participation : 150 000 FC (inclut brunch complet)</li>
+                            <li>Places limitées à 80 femmes</li>
+                        </ul>
+                    </div>
+                    <button onclick="registerEvent(1); closeEventModal()" 
+                            class="mt-8 w-full py-4 md:py-6 bg-rose-500 text-white text-base md:text-xl font-semibold rounded-3xl">RÉSERVER MA PLACE</button>
+                `
+            } else if (id === 2) {
+                html = `
+                    <div class="flex justify-between items-start mb-5">
+                        <div>
+                            <div class="uppercase text-xs text-rose-500 font-medium">15 NOVEMBRE 2026</div>
+                            <h3 class="text-2xl md:text-4xl font-semibold">Conférence Octobre Rose</h3>
+                        </div>
+                        <button onclick="closeEventModal()" class="text-3xl text-gray-300 hover:text-black">×</button>
+                    </div>
+                    <img src="https://picsum.photos/id/29/1200/700" class="rounded-3xl w-full mb-6">
+                    <button onclick="registerEvent(2); closeEventModal()" 
+                            class="mt-8 w-full py-4 md:py-6 bg-rose-500 text-white text-base md:text-xl font-semibold rounded-3xl">JE M’INSCRIS GRATUITEMENT</button>
+                `
+            } else {
+                html = `
+                    <div class="flex justify-between items-start mb-5">
+                        <div>
+                            <div class="uppercase text-xs text-rose-500 font-medium">05 DÉCEMBRE 2026</div>
+                            <h3 class="text-2xl md:text-4xl font-semibold">Backstage Podcast Live</h3>
+                        </div>
+                        <button onclick="closeEventModal()" class="text-3xl text-gray-300 hover:text-black">×</button>
+                    </div>
+                    <img src="https://picsum.photos/id/160/1200/700" class="rounded-3xl w-full mb-6">
+                    <button onclick="registerEvent(3); closeEventModal()" 
+                            class="mt-8 w-full py-4 md:py-6 bg-rose-500 text-white text-base md:text-xl font-semibold rounded-3xl">RÉSERVER MON SIÈGE</button>
+                `
+            }
+            
+            content.innerHTML = html
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+        
+        function closeEventModal() {
+            const modal = document.getElementById('event-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+        
+        function registerEvent(id) {
+            let title = ''
+            if (id === 1) title = 'BC Brunch'
+            else if (id === 2) title = 'Octobre Rose'
+            else title = 'Podcast Live'
+            
+            alert(`✅ Inscription confirmée pour : ${title}\n\nUn e-mail de confirmation vous sera envoyé dans les prochaines minutes.\nNous avons hâte de vous accueillir !`)
+        }
+        
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value
+            if (email) {
+                alert(`Merci ! 🎉\n\nVous êtes maintenant abonnée à la newsletter de Business Communitea.\nProchain envoi : 20 mars 2026`)
+                document.getElementById('newsletter-email').value = ''
+            }
+        }
+        
+        function handleContactSubmit(e) {
+            e.preventDefault()
+            alert('✅ Message envoyé avec succès !\n\nNous vous répondrons sous 48 heures.\nMerci de votre intérêt pour Business Communitea.')
+            document.getElementById('contact-form').reset()
+        }
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const joinModal = document.getElementById('join-modal')
+                const eventModal = document.getElementById('event-modal')
+                if (!joinModal.classList.contains('hidden')) closeJoinModal()
+                if (!eventModal.classList.contains('hidden')) closeEventModal()
+            }
+        })
+        
+        window.onload = function() {
+            console.log('%cBusiness Communitea – Site parfaitement responsive ✨', 'color:#e11d48; font-family:monospace')
+        }
+    </script>
+</body>
+</html>
